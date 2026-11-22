@@ -1,0 +1,202 @@
+{
+  "IID": {
+    "sgd": {
+      "baseline": {
+        "accuracy": 92.59,
+        "precision": 83.11,
+        "recall": 83.49,
+        "f1_score": 83.3,
+        "roc_auc": 0.9545
+      },
+      "optimized": {
+        "accuracy": 96.55,
+        "precision": 95.1,
+        "recall": 88.99,
+        "f1_score": 91.94,
+        "roc_auc": 0.9866
+      }
+    },
+    "adam": {
+      "baseline": {
+        "accuracy": 94.57,
+        "precision": 89.07,
+        "recall": 86.01,
+        "f1_score": 87.51,
+        "roc_auc": 0.9673
+      },
+      "optimized": {
+        "accuracy": 96.65,
+        "precision": 95.57,
+        "recall": 88.99,
+        "f1_score": 92.16,
+        "roc_auc": 0.9867
+      }
+    },
+    "adagrad": {
+      "baseline": {
+        "accuracy": 94.36,
+        "precision": 90.52,
+        "recall": 83.26,
+        "f1_score": 86.74,
+        "roc_auc": 0.9637
+      },
+      "optimized": {
+        "accuracy": 96.9,
+        "precision": 94.96,
+        "recall": 90.83,
+        "f1_score": 92.85,
+        "roc_auc": 0.9825
+      }
+    }
+  },
+  "Non-IID (alpha = 1.0)": {
+    "sgd": {
+      "baseline": {
+        "accuracy": 92.99,
+        "precision": 85.99,
+        "recall": 81.65,
+        "f1_score": 83.76,
+        "roc_auc": 0.9517
+      },
+      "optimized": {
+        "accuracy": 95.63,
+        "precision": 96.54,
+        "recall": 83.26,
+        "f1_score": 89.41,
+        "roc_auc": 0.9869
+      }
+    },
+    "adam": {
+      "baseline": {
+        "accuracy": 94.31,
+        "precision": 92.86,
+        "recall": 80.5,
+        "f1_score": 86.24,
+        "roc_auc": 0.9688
+      },
+      "optimized": {
+        "accuracy": 95.78,
+        "precision": 97.57,
+        "recall": 83.03,
+        "f1_score": 89.71,
+        "roc_auc": 0.9867
+      }
+    },
+    "adagrad": {
+      "baseline": {
+        "accuracy": 94.26,
+        "precision": 89.49,
+        "recall": 83.94,
+        "f1_score": 86.63,
+        "roc_auc": 0.9594
+      },
+      "optimized": {
+        "accuracy": 96.09,
+        "precision": 96.62,
+        "recall": 85.32,
+        "f1_score": 90.62,
+        "roc_auc": 0.9735
+      }
+    }
+  },
+  "Non-IID (alpha = 0.1)": {
+    "sgd": {
+      "baseline": {
+        "accuracy": 92.53,
+        "precision": 82.92,
+        "recall": 83.49,
+        "f1_score": 83.2,
+        "roc_auc": 0.9314
+      },
+      "optimized": {
+        "accuracy": 95.84,
+        "precision": 90.23,
+        "recall": 91.06,
+        "f1_score": 90.64,
+        "roc_auc": 0.9832
+      }
+    },
+    "adam": {
+      "baseline": {
+        "accuracy": 78.36,
+        "precision": 100.0,
+        "recall": 2.29,
+        "f1_score": 4.48,
+        "roc_auc": 0.8761
+      },
+      "optimized": {
+        "accuracy": 93.8,
+        "precision": 80.31,
+        "recall": 95.41,
+        "f1_score": 87.21,
+        "roc_auc": 0.9862
+      }
+    },
+    "adagrad": {
+      "baseline": {
+        "accuracy": 93.4,
+        "precision": 84.0,
+        "recall": 86.7,
+        "f1_score": 85.33,
+        "roc_auc": 0.9576
+      },
+      "optimized": {
+        "accuracy": 88.88,
+        "precision": 98.22,
+        "recall": 50.69,
+        "f1_score": 66.87,
+        "roc_auc": 0.9857
+      }
+    }
+  },
+  "Non-IID (alpha = 0.01)": {
+    "sgd": {
+      "baseline": {
+        "accuracy": 77.86,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.7943
+      },
+      "optimized": {
+        "accuracy": 22.14,
+        "precision": 22.14,
+        "recall": 100.0,
+        "f1_score": 36.26,
+        "roc_auc": 0.9569
+      }
+    },
+    "adam": {
+      "baseline": {
+        "accuracy": 77.86,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.5
+      },
+      "optimized": {
+        "accuracy": 77.86,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.9549
+      }
+    },
+    "adagrad": {
+      "baseline": {
+        "accuracy": 77.86,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.5
+      },
+      "optimized": {
+        "accuracy": 90.25,
+        "precision": 93.88,
+        "recall": 59.86,
+        "f1_score": 73.11,
+        "roc_auc": 0.9745
+      }
+    }
+  }
+}
