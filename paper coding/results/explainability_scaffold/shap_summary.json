@@ -1,0 +1,887 @@
+{
+  "model": "SCAFFOLD, alpha=0.01, 38 features, 100% participation, 5 seeds",
+  "missing_erc20_accounts": "removed",
+  "units": "mean |SHAP| in log-odds",
+  "max_additivity_gap": 6.103515625e-05,
+  "rank_correlation_between_seeds": {
+    "mean": 0.6735224538332686,
+    "min": 0.3977423315255628
+  },
+  "rank_correlation_with_permutation_importance": 0.7964766385819017,
+  "features": [
+    {
+      "feature": "Unique Received From Addresses",
+      "rank": 1,
+      "mean_abs_shap": 2.3189685661200796,
+      "sd": 0.488457242043637,
+      "rank_per_seed": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "normal_accounts": 2.1770470651330736,
+      "fraud_accounts": 3.088478412049551,
+      "value_vs_shap_spearman_per_seed": [
+        0.88,
+        0.86,
+        0.9,
+        0.87,
+        0.91
+      ],
+      "pr_auc_drop_when_shuffled": 0.1732744535679789
+    },
+    {
+      "feature": "Time Diff between first and last (Mins)",
+      "rank": 2,
+      "mean_abs_shap": 1.9698773011551545,
+      "sd": 0.3813737647865853,
+      "rank_per_seed": [
+        3,
+        3,
+        2,
+        1,
+        2
+      ],
+      "normal_accounts": 2.136040326390792,
+      "fraud_accounts": 1.0713960966828107,
+      "value_vs_shap_spearman_per_seed": [
+        -0.77,
+        -0.92,
+        -0.9,
+        -0.94,
+        -0.94
+      ],
+      "pr_auc_drop_when_shuffled": 0.11537835454648718
+    },
+    {
+      "feature": "Avg min between received tnx",
+      "rank": 3,
+      "mean_abs_shap": 1.5876647980246115,
+      "sd": 0.5290939732095259,
+      "rank_per_seed": [
+        2,
+        1,
+        4,
+        5,
+        6
+      ],
+      "normal_accounts": 1.6556086520989997,
+      "fraud_accounts": 1.2312520986876772,
+      "value_vs_shap_spearman_per_seed": [
+        -0.76,
+        -0.86,
+        -0.86,
+        -0.84,
+        -0.73
+      ],
+      "pr_auc_drop_when_shuffled": 0.10604891974549042
+    },
+    {
+      "feature": "ERC20 uniq rec contract addr",
+      "rank": 4,
+      "mean_abs_shap": 1.1317585851632277,
+      "sd": 0.6209825797293437,
+      "rank_per_seed": [
+        4,
+        4,
+        3,
+        12,
+        16
+      ],
+      "normal_accounts": 1.0942989563392267,
+      "fraud_accounts": 1.308724267860966,
+      "value_vs_shap_spearman_per_seed": [
+        0.81,
+        0.8,
+        0.8,
+        0.54,
+        -0.06
+      ],
+      "pr_auc_drop_when_shuffled": 0.06116493001267862
+    },
+    {
+      "feature": "Sent tnx",
+      "rank": 5,
+      "mean_abs_shap": 1.1085576944973483,
+      "sd": 0.515404354976941,
+      "rank_per_seed": [
+        14,
+        6,
+        12,
+        3,
+        8
+      ],
+      "normal_accounts": 1.1581193497224735,
+      "fraud_accounts": 0.8315367494507935,
+      "value_vs_shap_spearman_per_seed": [
+        -0.6,
+        -0.84,
+        -0.59,
+        -0.88,
+        -0.83
+      ],
+      "pr_auc_drop_when_shuffled": 0.040494631704852034
+    },
+    {
+      "feature": "Received Tnx",
+      "rank": 6,
+      "mean_abs_shap": 1.057390972269618,
+      "sd": 0.7419737816454628,
+      "rank_per_seed": [
+        11,
+        12,
+        25,
+        4,
+        3
+      ],
+      "normal_accounts": 1.134182113341217,
+      "fraud_accounts": 0.717911323773958,
+      "value_vs_shap_spearman_per_seed": [
+        0.09,
+        -0.35,
+        0.03,
+        -0.43,
+        -0.91
+      ],
+      "pr_auc_drop_when_shuffled": 0.0472203259783339
+    },
+    {
+      "feature": "ERC20 uniq rec addr",
+      "rank": 7,
+      "mean_abs_shap": 0.9796412398806961,
+      "sd": 0.5150395341860792,
+      "rank_per_seed": [
+        9,
+        10,
+        21,
+        6,
+        5
+      ],
+      "normal_accounts": 0.967551881649641,
+      "fraud_accounts": 1.100927473084973,
+      "value_vs_shap_spearman_per_seed": [
+        0.57,
+        0.81,
+        0.48,
+        0.84,
+        0.88
+      ],
+      "pr_auc_drop_when_shuffled": 0.048524168507024054
+    },
+    {
+      "feature": "ERC20 max val rec",
+      "rank": 8,
+      "mean_abs_shap": 0.9598017054081331,
+      "sd": 0.5615453294863127,
+      "rank_per_seed": [
+        6,
+        7,
+        36,
+        10,
+        7
+      ],
+      "normal_accounts": 1.033816662257431,
+      "fraud_accounts": 0.5436142272876439,
+      "value_vs_shap_spearman_per_seed": [
+        0.85,
+        0.84,
+        0.31,
+        0.85,
+        0.86
+      ],
+      "pr_auc_drop_when_shuffled": 0.04559686539983303
+    },
+    {
+      "feature": "total Ether sent",
+      "rank": 9,
+      "mean_abs_shap": 0.9162007272137653,
+      "sd": 0.7651643183359947,
+      "rank_per_seed": [
+        5,
+        15,
+        27,
+        14,
+        4
+      ],
+      "normal_accounts": 0.9631889092846213,
+      "fraud_accounts": 0.6718926750702834,
+      "value_vs_shap_spearman_per_seed": [
+        -0.87,
+        -0.41,
+        -0.39,
+        -0.62,
+        -0.91
+      ],
+      "pr_auc_drop_when_shuffled": 0.02953858651714536
+    },
+    {
+      "feature": "Avg min between sent tnx",
+      "rank": 10,
+      "mean_abs_shap": 0.8515353054101681,
+      "sd": 0.33128745038949803,
+      "rank_per_seed": [
+        10,
+        8,
+        7,
+        9,
+        14
+      ],
+      "normal_accounts": 0.9494868651060605,
+      "fraud_accounts": 0.27768130362459276,
+      "value_vs_shap_spearman_per_seed": [
+        -0.38,
+        -0.37,
+        -0.64,
+        -0.47,
+        -0.24
+      ],
+      "pr_auc_drop_when_shuffled": 0.11320341033883172
+    },
+    {
+      "feature": "ERC20 uniq rec token name",
+      "rank": 11,
+      "mean_abs_shap": 0.8299664077687229,
+      "sd": 0.5029308630107131,
+      "rank_per_seed": [
+        24,
+        5,
+        9,
+        11,
+        10
+      ],
+      "normal_accounts": 0.7457960192852616,
+      "fraud_accounts": 1.312292101229409,
+      "value_vs_shap_spearman_per_seed": [
+        0.25,
+        0.81,
+        0.53,
+        0.67,
+        0.6
+      ],
+      "pr_auc_drop_when_shuffled": 0.06571473546652422
+    },
+    {
+      "feature": "total ether received",
+      "rank": 12,
+      "mean_abs_shap": 0.7282978893823053,
+      "sd": 0.43279677939806016,
+      "rank_per_seed": [
+        7,
+        11,
+        24,
+        7,
+        19
+      ],
+      "normal_accounts": 0.7478025710051583,
+      "fraud_accounts": 0.6354789561694582,
+      "value_vs_shap_spearman_per_seed": [
+        -0.87,
+        -0.78,
+        -0.41,
+        -0.87,
+        0.12
+      ],
+      "pr_auc_drop_when_shuffled": 0.020767947743680182
+    },
+    {
+      "feature": "Total ERC20 tnxs",
+      "rank": 13,
+      "mean_abs_shap": 0.6961651210590762,
+      "sd": 0.25052872908664897,
+      "rank_per_seed": [
+        19,
+        17,
+        8,
+        8,
+        9
+      ],
+      "normal_accounts": 0.6601460732208232,
+      "fraud_accounts": 0.9085750171812347,
+      "value_vs_shap_spearman_per_seed": [
+        0.6,
+        -0.05,
+        0.66,
+        0.5,
+        0.78
+      ],
+      "pr_auc_drop_when_shuffled": 0.035724960227419555
+    },
+    {
+      "feature": "ERC20 total Ether received",
+      "rank": 14,
+      "mean_abs_shap": 0.5495200084184682,
+      "sd": 0.2871378138998669,
+      "rank_per_seed": [
+        15,
+        22,
+        6,
+        13,
+        21
+      ],
+      "normal_accounts": 0.5199728409708729,
+      "fraud_accounts": 0.6959712055998979,
+      "value_vs_shap_spearman_per_seed": [
+        0.71,
+        0.52,
+        0.86,
+        0.76,
+        0.49
+      ],
+      "pr_auc_drop_when_shuffled": 0.056611080610195444
+    },
+    {
+      "feature": "total transactions (including tnx to create contract",
+      "rank": 15,
+      "mean_abs_shap": 0.545989395283407,
+      "sd": 0.31876074121181036,
+      "rank_per_seed": [
+        8,
+        13,
+        10,
+        21,
+        18
+      ],
+      "normal_accounts": 0.5632307470094172,
+      "fraud_accounts": 0.45097785078112895,
+      "value_vs_shap_spearman_per_seed": [
+        -0.2,
+        -0.47,
+        -0.56,
+        0.22,
+        -0.29
+      ],
+      "pr_auc_drop_when_shuffled": 0.02755660002646032
+    },
+    {
+      "feature": "max val sent",
+      "rank": 16,
+      "mean_abs_shap": 0.4118100357378152,
+      "sd": 0.4464676945837973,
+      "rank_per_seed": [
+        17,
+        20,
+        5,
+        24,
+        28
+      ],
+      "normal_accounts": 0.424738337392741,
+      "fraud_accounts": 0.32127416882927334,
+      "value_vs_shap_spearman_per_seed": [
+        -0.65,
+        0.48,
+        -0.8,
+        0.38,
+        0.24
+      ],
+      "pr_auc_drop_when_shuffled": 0.012228710609544492
+    },
+    {
+      "feature": "Number of Created Contracts",
+      "rank": 17,
+      "mean_abs_shap": 0.40825962473613525,
+      "sd": 0.4787982249906675,
+      "rank_per_seed": [
+        25,
+        9,
+        13,
+        26,
+        32
+      ],
+      "normal_accounts": 0.3945684013461295,
+      "fraud_accounts": 0.44811207143935006,
+      "value_vs_shap_spearman_per_seed": [
+        0.78,
+        0.33,
+        -0.87,
+        -0.44,
+        0.34
+      ],
+      "pr_auc_drop_when_shuffled": 0.017913265510533738
+    },
+    {
+      "feature": "avg val sent",
+      "rank": 18,
+      "mean_abs_shap": 0.3620716956806228,
+      "sd": 0.29745041684147,
+      "rank_per_seed": [
+        12,
+        14,
+        23,
+        28,
+        24
+      ],
+      "normal_accounts": 0.36533163667045365,
+      "fraud_accounts": 0.3562923709678345,
+      "value_vs_shap_spearman_per_seed": [
+        0.55,
+        -0.63,
+        -0.46,
+        0.1,
+        -0.06
+      ],
+      "pr_auc_drop_when_shuffled": 0.01915975654931019
+    },
+    {
+      "feature": "ERC20 uniq sent addr",
+      "rank": 19,
+      "mean_abs_shap": 0.3618154437601969,
+      "sd": 0.07613743341901343,
+      "rank_per_seed": [
+        20,
+        18,
+        17,
+        18,
+        13
+      ],
+      "normal_accounts": 0.401421306984144,
+      "fraud_accounts": 0.1319482360257401,
+      "value_vs_shap_spearman_per_seed": [
+        -0.39,
+        -0.41,
+        -0.64,
+        -0.42,
+        -0.61
+      ],
+      "pr_auc_drop_when_shuffled": 0.029991433356911325
+    },
+    {
+      "feature": "total ether balance",
+      "rank": 20,
+      "mean_abs_shap": 0.3295670097880644,
+      "sd": 0.2177308776589008,
+      "rank_per_seed": [
+        13,
+        26,
+        19,
+        17,
+        27
+      ],
+      "normal_accounts": 0.3607141553545173,
+      "fraud_accounts": 0.13965285317215206,
+      "value_vs_shap_spearman_per_seed": [
+        -0.39,
+        -0.11,
+        0.0,
+        -0.15,
+        0.24
+      ],
+      "pr_auc_drop_when_shuffled": 0.023929835716606652
+    },
+    {
+      "feature": "ERC20 min val rec",
+      "rank": 21,
+      "mean_abs_shap": 0.30828052035556197,
+      "sd": 0.03991203094257102,
+      "rank_per_seed": [
+        21,
+        21,
+        20,
+        16,
+        20
+      ],
+      "normal_accounts": 0.11216945162761097,
+      "fraud_accounts": 1.426571910585254,
+      "value_vs_shap_spearman_per_seed": [
+        0.61,
+        0.57,
+        0.65,
+        0.64,
+        0.76
+      ],
+      "pr_auc_drop_when_shuffled": 0.03152321395824187
+    },
+    {
+      "feature": "max value received",
+      "rank": 22,
+      "mean_abs_shap": 0.29277194815853214,
+      "sd": 0.1685900770924951,
+      "rank_per_seed": [
+        22,
+        19,
+        14,
+        30,
+        22
+      ],
+      "normal_accounts": 0.3285249303726547,
+      "fraud_accounts": 0.0854848428420817,
+      "value_vs_shap_spearman_per_seed": [
+        0.52,
+        0.51,
+        0.66,
+        0.18,
+        0.51
+      ],
+      "pr_auc_drop_when_shuffled": 0.0062430009624046875
+    },
+    {
+      "feature": "ERC20 total ether sent",
+      "rank": 23,
+      "mean_abs_shap": 0.2921988574150232,
+      "sd": 0.18973648249734595,
+      "rank_per_seed": [
+        33,
+        16,
+        15,
+        19,
+        15
+      ],
+      "normal_accounts": 0.3161653085292566,
+      "fraud_accounts": 0.1572306958388061,
+      "value_vs_shap_spearman_per_seed": [
+        NaN,
+        0.75,
+        0.86,
+        0.68,
+        0.9
+      ],
+      "pr_auc_drop_when_shuffled": 0.04194880262721756
+    },
+    {
+      "feature": "ERC20 max val sent",
+      "rank": 24,
+      "mean_abs_shap": 0.29057887976212016,
+      "sd": 0.16046561877382085,
+      "rank_per_seed": [
+        16,
+        27,
+        18,
+        23,
+        17
+      ],
+      "normal_accounts": 0.3021275490696841,
+      "fraud_accounts": 0.22449574530651667,
+      "value_vs_shap_spearman_per_seed": [
+        0.68,
+        0.68,
+        0.85,
+        0.58,
+        0.86
+      ],
+      "pr_auc_drop_when_shuffled": 0.03466225112997816
+    },
+    {
+      "feature": "Unique Sent To Addresses",
+      "rank": 25,
+      "mean_abs_shap": 0.26729425527022055,
+      "sd": 0.1541293289219568,
+      "rank_per_seed": [
+        27,
+        23,
+        32,
+        15,
+        11
+      ],
+      "normal_accounts": 0.2988597780463017,
+      "fraud_accounts": 0.09813888510382802,
+      "value_vs_shap_spearman_per_seed": [
+        0.41,
+        0.5,
+        -0.01,
+        0.64,
+        0.65
+      ],
+      "pr_auc_drop_when_shuffled": 0.01585301680106881
+    },
+    {
+      "feature": "min value received",
+      "rank": 26,
+      "mean_abs_shap": 0.221648481364757,
+      "sd": 0.22330733705309666,
+      "rank_per_seed": [
+        23,
+        32,
+        11,
+        32,
+        25
+      ],
+      "normal_accounts": 0.24131382210834187,
+      "fraud_accounts": 0.11351960791815655,
+      "value_vs_shap_spearman_per_seed": [
+        -0.11,
+        0.13,
+        0.57,
+        0.13,
+        -0.47
+      ],
+      "pr_auc_drop_when_shuffled": 0.036996998540667805
+    },
+    {
+      "feature": "avg val received",
+      "rank": 27,
+      "mean_abs_shap": 0.1657775584442855,
+      "sd": 0.17471961160479768,
+      "rank_per_seed": [
+        31,
+        24,
+        31,
+        29,
+        12
+      ],
+      "normal_accounts": 0.17565780121755273,
+      "fraud_accounts": 0.11677317681083813,
+      "value_vs_shap_spearman_per_seed": [
+        0.1,
+        -0.57,
+        -0.38,
+        0.27,
+        -0.7
+      ],
+      "pr_auc_drop_when_shuffled": 0.011168864488466079
+    },
+    {
+      "feature": "ERC20 uniq sent token name",
+      "rank": 28,
+      "mean_abs_shap": 0.15832577435832068,
+      "sd": 0.16171754176380077,
+      "rank_per_seed": [
+        18,
+        29,
+        35,
+        20,
+        30
+      ],
+      "normal_accounts": 0.16538665421028462,
+      "fraud_accounts": 0.11049245526301062,
+      "value_vs_shap_spearman_per_seed": [
+        0.77,
+        0.55,
+        0.41,
+        0.57,
+        0.26
+      ],
+      "pr_auc_drop_when_shuffled": 0.016185197330327906
+    },
+    {
+      "feature": "ERC20 avg val rec",
+      "rank": 29,
+      "mean_abs_shap": 0.1579782213999147,
+      "sd": 0.07851545905334942,
+      "rank_per_seed": [
+        26,
+        28,
+        26,
+        31,
+        23
+      ],
+      "normal_accounts": 0.12057722096139219,
+      "fraud_accounts": 0.3686743936639284,
+      "value_vs_shap_spearman_per_seed": [
+        0.49,
+        0.2,
+        0.46,
+        0.16,
+        0.45
+      ],
+      "pr_auc_drop_when_shuffled": 0.02005115196247691
+    },
+    {
+      "feature": "min val sent",
+      "rank": 30,
+      "mean_abs_shap": 0.1204655233704954,
+      "sd": 0.08142127636779437,
+      "rank_per_seed": [
+        30,
+        25,
+        34,
+        22,
+        26
+      ],
+      "normal_accounts": 0.09086943669043758,
+      "fraud_accounts": 0.2798324150860766,
+      "value_vs_shap_spearman_per_seed": [
+        0.03,
+        0.34,
+        0.21,
+        0.27,
+        0.28
+      ],
+      "pr_auc_drop_when_shuffled": 0.07351151533205111
+    },
+    {
+      "feature": "min value sent to contract",
+      "rank": 31,
+      "mean_abs_shap": 0.08603649677191834,
+      "sd": 0.19238345532795062,
+      "rank_per_seed": [
+        33,
+        33,
+        16,
+        33,
+        33
+      ],
+      "normal_accounts": 0.09927288089067501,
+      "fraud_accounts": 0.0,
+      "value_vs_shap_spearman_per_seed": [
+        NaN,
+        NaN,
+        -1.0,
+        NaN,
+        NaN
+      ],
+      "pr_auc_drop_when_shuffled": 0.0012594297031258694
+    },
+    {
+      "feature": "ERC20 avg val sent",
+      "rank": 32,
+      "mean_abs_shap": 0.07446267268954943,
+      "sd": 0.03542673878384378,
+      "rank_per_seed": [
+        28,
+        30,
+        29,
+        27,
+        29
+      ],
+      "normal_accounts": 0.055514965284084714,
+      "fraud_accounts": 0.1874763946014777,
+      "value_vs_shap_spearman_per_seed": [
+        0.63,
+        0.15,
+        0.61,
+        0.45,
+        0.22
+      ],
+      "pr_auc_drop_when_shuffled": 0.011021817166491931
+    },
+    {
+      "feature": "avg value sent to contract",
+      "rank": 33,
+      "mean_abs_shap": 0.04760111605668747,
+      "sd": 0.10643933130760991,
+      "rank_per_seed": [
+        33,
+        33,
+        22,
+        33,
+        33
+      ],
+      "normal_accounts": 0.05492436468079324,
+      "fraud_accounts": 0.0,
+      "value_vs_shap_spearman_per_seed": [
+        NaN,
+        NaN,
+        -1.0,
+        NaN,
+        NaN
+      ],
+      "pr_auc_drop_when_shuffled": -1.9666241167781706e-06
+    },
+    {
+      "feature": "ERC20 min val sent",
+      "rank": 34,
+      "mean_abs_shap": 0.04458351215060956,
+      "sd": 0.019624177328660345,
+      "rank_per_seed": [
+        29,
+        31,
+        37,
+        25,
+        31
+      ],
+      "normal_accounts": 0.030359898266358702,
+      "fraud_accounts": 0.12216114096533592,
+      "value_vs_shap_spearman_per_seed": [
+        0.51,
+        0.12,
+        -0.32,
+        0.54,
+        0.4
+      ],
+      "pr_auc_drop_when_shuffled": 0.010673429177401527
+    },
+    {
+      "feature": "ERC20 uniq sent addr.1",
+      "rank": 35,
+      "mean_abs_shap": 0.037582652177090566,
+      "sd": 0.07742895352020708,
+      "rank_per_seed": [
+        32,
+        33,
+        28,
+        33,
+        33
+      ],
+      "normal_accounts": 0.04332214717372983,
+      "fraud_accounts": 0.0,
+      "value_vs_shap_spearman_per_seed": [
+        1.0,
+        NaN,
+        -1.0,
+        NaN,
+        NaN
+      ],
+      "pr_auc_drop_when_shuffled": 0.004433986414512136
+    },
+    {
+      "feature": "max val sent to contract",
+      "rank": 36,
+      "mean_abs_shap": 0.021820378425392768,
+      "sd": 0.048791849453948044,
+      "rank_per_seed": [
+        33,
+        33,
+        30,
+        33,
+        33
+      ],
+      "normal_accounts": 0.02517735972160704,
+      "fraud_accounts": 0.0,
+      "value_vs_shap_spearman_per_seed": [
+        NaN,
+        NaN,
+        -1.0,
+        NaN,
+        NaN
+      ],
+      "pr_auc_drop_when_shuffled": 0.0016980998622506903
+    },
+    {
+      "feature": "total ether sent contracts",
+      "rank": 37,
+      "mean_abs_shap": 0.012733835072570091,
+      "sd": 0.02847372083653769,
+      "rank_per_seed": [
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "normal_accounts": 0.014692886622196259,
+      "fraud_accounts": 0.0,
+      "value_vs_shap_spearman_per_seed": [
+        NaN,
+        NaN,
+        -1.0,
+        NaN,
+        NaN
+      ],
+      "pr_auc_drop_when_shuffled": 0.0006395674954148278
+    },
+    {
+      "feature": "ERC20 total Ether sent contract",
+      "rank": 38,
+      "mean_abs_shap": 0.0,
+      "sd": 0.0,
+      "rank_per_seed": [
+        33,
+        33,
+        38,
+        33,
+        33
+      ],
+      "normal_accounts": 0.0,
+      "fraud_accounts": 0.0,
+      "value_vs_shap_spearman_per_seed": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      "pr_auc_drop_when_shuffled": -0.000272583900867418
+    }
+  ]
+}

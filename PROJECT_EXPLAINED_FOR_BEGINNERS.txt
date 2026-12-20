@@ -8,20 +8,19 @@ Target Paper: Mahmudul Hasan et al., Elsevier (Blockchain: Research & Applicatio
 Dataset: Kaggle Ethereum Fraud Detection (9,841 Accounts, 20 Core Features)
 Architecture: Decentralized Edge Simulation (20 Client Nodes under Extreme Non-IID Skew)
 
+CORRECTED December 2026: sections 4 to 7 were rewritten. Earlier claims about 
+FedProx, the Tabular Transformer and client-specific explanations were not 
+supported by the saved results.
+
 --------------------------------------------------------------------------------
  TABLE OF CONTENTS
 --------------------------------------------------------------------------------
  1. The Core Task: What Are We Trying to Predict?
  2. The Real-World Twist: Why Can't We Just Train a Normal Model?
  3. The Big Scientific Problem: "Non-IID" Data Drift
- 4. The Original Paper's Paradox (Hasan et al., 2026)
- 5. What WE Did: The 5 Core Breakthroughs Explained in Simple ML Terms
-    - Breakthrough 1: Fixing Skewed Features (np.log1p)
-    - Breakthrough 2: Killing Batch Normalization
-    - Breakthrough 3: FedProx (Proximal Regularization)
-    - Breakthrough 4: Rescuing the Tabular Transformer (LayerNorm + FedProx)
-    - Breakthrough 5: Client-Aware XAI (Explainable AI Drift Discovery)
- 6. The Empirical Scorecard: Before vs. After
+ 4. What the Original Paper Found (Hasan et al., 2026)
+ 5. What We Did and What We Learned
+ 6. The Scorecard
  7. Practical Summary: How to Explain This Project in 60 Seconds
 
 
@@ -99,9 +98,9 @@ Identically Distributed) - meaning the data is randomly shuffled so every batch
 has a similar mix of labels.
 
 In real-world decentralized networks, data is NON-IID (heavily skewed):
-  - Node 13 (a cold-storage retail wallet) might have 100% normal accounts 
-    and 0% fraud.
-  - Node 16 (an exchange cluster tracking a scam syndicate) might have 90% fraud.
+  - One client might hold 100% normal accounts and 0% fraud.
+  - Another might hold only fraud accounts.
+  (In our simulation clients are just numbered groups; they have no real-world role.)
 
 We simulate this using a Dirichlet Distribution with concentration alpha = 0.01:
   - alpha = 1.0  --> Mild skew
@@ -113,172 +112,102 @@ one client only sees 0s and another only sees 1s!
 
 
 ================================================================================
- 4. THE ORIGINAL PAPER'S PARADOX (Hasan et al., 2026)
+ 4. WHAT THE ORIGINAL PAPER FOUND (Hasan et al., 2026)
 ================================================================================
 
-The authors of the published research paper observed a huge dilemma:
-1. They tested a powerful TABULAR TRANSFORMER (TabTF) with multi-head attention.
-   When the data was uniformly mixed (IID), TabTF achieved >99.12% accuracy.
-   BUT under severe non-IID skew (alpha = 0.01), THE TRANSFORMER COLLAPSED to 
-   72.88% accuracy! Its attention projection matrices drifted wildly.
-2. In defeat, the authors abandoned Transformers and fell back to a basic 
-   2-Layer Neural Network (2NN) with vanilla Stochastic Gradient Descent (SGD).
+At extreme skew (alpha = 0.01, all clients participating) the paper reports:
+  - 2-Layer Neural Network (2NN) + SGD:  97.11% accuracy, very stable
+  - Tabular Transformer + SGD:           94.06% accuracy, varies a lot
+  - Tabular Transformer + Adam:          72.88% accuracy
+The authors recommend the simple 2NN with SGD.
 
-
-================================================================================
- 5. WHAT WE DID: THE 5 BREAKTHROUGHS EXPLAINED IN SIMPLE ML TERMS
-================================================================================
-
-We diagnosed why the models struggled and engineered 5 major breakthroughs:
-
---------------------------------------------------------------------------------
- BREAKTHROUGH 1: POWER-LAW FEATURE DE-SKEWING (np.log1p)
---------------------------------------------------------------------------------
-* The Problem:
-  Crypto "whales" transfer millions of dollars, while ordinary users send $5.
-  Features had extreme skewness (>99.0). Standard Z-score normalization:
-      z = (x - mean) / std
-  compressed 99% of normal users into a microscopic dot near 0! The neural net 
-  could not draw a decision boundary.
-* The Fix:
-  We applied a logarithmic transformation: x_new = log(1 + x).
-  This pulled the extreme whale outliers in and spread normal users out smoothly.
-* Result:
-  Centralized Baseline Accuracy jumped from 83.85% to 94.41%!
-  F1-Score jumped from 70.39% to 88.22%!
-  ROC-AUC jumped from 0.9387 to 0.9889 (Near Perfect)!
-
---------------------------------------------------------------------------------
- BREAKTHROUGH 2: ELIMINATING BATCH NORMALIZATION
---------------------------------------------------------------------------------
-* The Problem:
-  Batch Normalization calculates the mean and variance of each batch during 
-  training. But under extreme skew (alpha = 0.01), Node 1 only has normal 
-  accounts (mean balance = 10 ETH), while Node 16 only has scam accounts 
-  (mean balance = 0.01 ETH).
-  When the server averaged their BatchNorm parameters, it scrambled the neural 
-  network's internal representations!
-* The Fix:
-  We completely stripped Batch Normalization from the 2NN and replaced it with 
-  Dropout (rate = 0.2) for regularization.
-* Result:
-  Federated Learning ROC-AUC under alpha=0.01 skyrocketed from 0.7349 to 0.9779!
-
---------------------------------------------------------------------------------
- BREAKTHROUGH 3: IMPLEMENTING FEDPROX (PROXIMAL REGULARIZATION)
---------------------------------------------------------------------------------
-* The Problem:
-  In standard FedAvg, when a client node trains locally on skewed data, its 
-  weights drift far away from the global model.
-* The Fix:
-  In Andrew Ng's course, you learned L2 Regularization (Ridge / Weight Decay):
-      Loss_total = Loss + (lambda / 2m) * ||w||^2
-  which penalizes weights for moving away from ZERO.
-  
-  FedProx does the EXACT same thing, but penalizes weights for moving away from 
-  the GLOBAL SERVER MODEL (w_global):
-      Loss_FedProx = Loss_local + (mu / 2) * ||w - w_global||^2
-      
-  The parameter "mu" acts like an elastic leash: clients can learn from local 
-  data, but cannot drift too far from the global consensus.
-* Result:
-  With mu = 0.05, client drift was contained! F1-Score reached a peak of 47.24% 
-  and ROC-AUC reached 0.9240 on the extreme non-IID partition.
-
---------------------------------------------------------------------------------
- BREAKTHROUGH 4: RESCUING THE TABULAR TRANSFORMER
---------------------------------------------------------------------------------
-* The Problem:
-  Hasan et al. showed Transformers collapsed to 72.88%. In our tests, unconstrained 
-  Multi-Head Self-Attention oscillated wildly (swinging between 24% and 77% 
-  accuracy across rounds).
-* The Fix:
-  We redesigned the Tabular Attention Network:
-  1. Replaced BatchNorm with Layer Normalization (which normalizes across 
-     features, not across batches, making it immune to Non-IID class skew).
-  2. Trained it using FedProx (mu = 0.05) to anchor the attention projection 
-     matrices (W_query, W_key).
-* Result:
-  The wild oscillation vanished! The Tabular Attention model stabilized at:
-  Accuracy = 82.28% | Precision = 98.88%!
-
---------------------------------------------------------------------------------
- BREAKTHROUGH 5: CLIENT-AWARE XAI (EXPLAINABLE AI DRIFT AUDIT)
---------------------------------------------------------------------------------
-* The Problem:
-  Regulators require explanations for why a model flags a transaction (using 
-  SHAP or LIME). The original paper only computed SHAP once centrally, 
-  blurring all clients into a single average.
-* What We Discovered:
-  We ran SHAP on three distinct client archetypes and discovered that different 
-  crypto entities rely on COMPLETELY DIFFERENT FRAUD INDICATORS:
-  
-  1. RETAIL WALLET NODE (0% Fraud):
-     Top Indicator: "Time Diff between first and last (Mins)" (SHAP = 0.1008)
-     Meaning: Account longevity and transaction history prove an account is 
-     a trusted human.
-     
-  2. CRYPTO EXCHANGE NODE (Mixed Volume):
-     Top Indicator: "ERC20 min val rec" (SHAP = 0.1316)
-     Meaning: Sudden minimum token inflow spikes detect deposit-and-dump laundering.
-     
-  3. PHISHING CLUSTER NODE (100% Illicit):
-     Top Indicator: "ERC20 min val rec" (0.1060) & "ERC20 uniq rec token name"
-     Meaning: Malicious drainer contracts spray thousands of zero-value spam tokens.
+Their precision, recall and F1 look like averages over both classes. We report 
+F1 for the FRAUD class, which is a harder number. Do not compare the two.
 
 
 ================================================================================
- 6. THE EMPIRICAL SCORECARD: BEFORE VS. AFTER
+ 5. WHAT WE DID AND WHAT WE LEARNED
 ================================================================================
 
-+-----------------------------------------+----------+-----------+---------+---------+
-| Experimental Setting                    | Accuracy | Precision | Recall  | F1-Score| ROC-AUC |
-+-----------------------------------------+----------+-----------+---------+---------+
-| Centralized Baseline (Initial Run)      |  83.85%  |   59.25%  |  86.70% |  70.39% |  0.9387 |
-| OUR MODIFIED CENTRALIZED (log1p + NoBN) |  94.41%  |   82.73%  |  94.50% |  88.22% |  0.9889 |
-|                                         |          |           |         |         |         |
-| FedAvg Baseline (alpha=0.01)            |  81.21%  |   63.20%  |  36.24% |  46.06% |  0.7349 |
-| OUR MODIFIED FEDAVG (log1p + NoBN)      |  87.96%  |   99.01%  |  46.10% |  62.91% |  0.9779 |
-|                                         |          |           |         |         |         |
-| FedProx Optimal Run (mu=0.05)           |  82.78%  |   91.45%  |  24.54% |  38.70% |  0.9240 |
-| (Peak F1 during training: 47.24%)       |          |           |         |         |         |
-|                                         |          |           |         |         |         |
-| Personalized FL (FedPer - Local Heads)  |  94.80%  |     --    |  66.67% |  66.67% |  0.6852 |
-|                                         |          |           |         |         |         |
-| Tabular Attention under FedAvg          |  77.86%  |    0.00%  |   0.00% |   0.00% |  0.8874 |
-| (Oscillated wildly between 24% and 77%) |          |           |         |         |         |
-| TABULAR ATTENTION + FEDPROX (mu=0.05)   |  82.28%  |   98.88%  |  20.18% |  33.52% |  0.5106 |
-| (Eliminated oscillation completely!)    |          |           |         |         |         |
-+-----------------------------------------+----------+-----------+---------+---------+
+1. LOG TRANSFORM
+   Transaction values are extremely skewed, so ordinary scaling squashes most 
+   accounts together. We use sign(x) * log(1 + |x|), which also handles 
+   negative balances.
+
+2. A HIDDEN LEAK IN THE DATASET
+   829 accounts have no ERC20 token data, and ALL 829 ARE FRAUD (38% of fraud). 
+   The usual fix is to fill gaps with the column average. But that gives those 
+   accounts a fingerprint no other account has, so a model can spot them 
+   without learning anything about fraud behaviour.
+   We found this because SHAP ranked a nearly always-zero column as a top 
+   fraud signal. We now also report results with those accounts removed.
+
+3. SCAFFOLD INSTEAD OF FEDAVG
+   When one client only sees normal accounts and another only fraud, their 
+   models pull in different directions ("client drift"). SCAFFOLD estimates how 
+   far each client's gradient points away from everyone else's, and subtracts 
+   that difference at every step.
+   With 38 features and the leaky accounts removed, fraud F1 at alpha = 0.01 
+   rises from 86.1 (FedAvg) to 91.0 (SCAFFOLD), better on all 5 seeds.
+   LIMITS: the gain is small or absent with the original 20 features, with 
+   gaps filled by zeros, and at mild skew (alpha = 1.0).
+
+4. FEDPROX DID NOT HELP
+   FedProx adds an "elastic leash" to the global model. Over 5 seeds it scored 
+   the same as FedAvg.
+
+5. WHAT THE MODEL LOOKS AT (SHAP)
+   On the leak-free SCAFFOLD models, three signals rank in the top 6 of 38 
+   features for every seed:
+     - Many distinct senders           -> towards fraud
+     - A long account history          -> towards normal
+     - Long gaps between receipts      -> towards normal
+   The order of weaker features changes between seeds.
+
+IDEAS THAT DID NOT WORK OUT
+   - Personalized FL (FedPer): the 66.67% "local F1" is an artifact. Each client 
+     holds one class, so its score is simply 0 or 1.
+   - Tabular attention + FedProx: ROC-AUC 0.51, about the same as guessing.
+   - "Retail vs exchange vs phishing" explanations: those roles were invented 
+     labels on simulated clients, so the finding is withdrawn.
+
+
+================================================================================
+ 6. THE SCORECARD
+================================================================================
+
+Fraud-class F1 (%), 38 features, 5 seeds, 500 rounds, all clients participating:
+
++-------+---------------------------+---------------+---------------+
+| alpha | Missing ERC20 accounts    | FedAvg        | SCAFFOLD      |
++-------+---------------------------+---------------+---------------+
+| 0.01  | removed (no leak)         | 86.1 +/- 1.3  | 91.0 +/- 1.6  |
+| 0.01  | filled with zero          | 73.7 +/- 10.5 | 74.3 +/- 8.7  |
+| 0.01  | filled with mean (leaky)  | 93.2 +/- 1.5  | 95.5 +/- 0.3  |
+| 0.1   | removed (no leak)         | 87.7 +/- 2.8  | 91.4 +/- 1.4  |
+| 1.0   | removed (no leak)         | 91.7 +/- 1.0  | 91.8 +/- 0.6  |
++-------+---------------------------+---------------+---------------+
+
+Accuracy against the paper (mean filling, as the paper does):
+  alpha = 0.01:  SCAFFOLD 98.0%   Paper 97.1%
+  alpha = 0.1:   SCAFFOLD 97.7%   Paper 97.9%
+  alpha = 1.0:   SCAFFOLD 97.5%   Paper 98.4%
 
 
 ================================================================================
  7. PRACTICAL SUMMARY: HOW TO EXPLAIN THIS TO YOUR PROFESSOR
 ================================================================================
 
-If your professor asks: "Summarize what you did and why it matters," say this:
+"Hasan et al. detect Ethereum fraud with federated learning and recommend a 
+simple neural network trained with FedAvg. We made three contributions:
 
-"The published paper by Hasan et al. attempted to detect Ethereum fraud using 
-Federated Learning across 20 decentralized nodes. However, when data had severe 
-Non-IID skew (alpha = 0.01), complex models like Transformers collapsed to 72.88%, 
-forcing them to retreat to a basic 2-layer neural network with standard FedAvg.
-
-We diagnosed why this collapse occurred and made 4 key research contributions:
-
-1. Data Transformation: We identified power-law feature skewness exceeding 99.0 
-   and applied np.log1p variance stabilization, boosting centralized accuracy 
-   from 83.85% to 94.41% and F1 from 70.39% to 88.22%.
-2. Eliminating BatchNorm Corruption: Batch Normalization running statistics 
-   diverge when nodes hold disjoint classes. Removing BatchNorm boosted 
-   Federated ROC-AUC under alpha=0.01 from 0.7349 to 0.9779.
-3. FedProx & Attention Stabilization: We implemented proximal regularization 
-   (mu = 0.05), which anchored local client weights to the global model, 
-   containing client drift and stabilizing Tabular Attention to 82.28% accuracy 
-   and 98.88% precision.
-4. Client-Aware Explainability: We proved that fraud definitions drift based on 
-   an edge node's economic role: retail nodes rely on Account Longevity to prove 
-   legitimacy, while exchange and phishing clusters trigger on Micro-Dust Token 
-   anomalies."
+1. We found that the dataset leaks: every account with missing ERC20 data is 
+   fraud, so standard mean imputation inflates scores.
+2. After removing those accounts, SCAFFOLD improves fraud F1 over FedAvg from 
+   86.1 to 91.0 under extreme label skew, using a wider feature set. Under 
+   mild skew there is no difference.
+3. SHAP on the final federated models shows they rely mainly on the number of 
+   distinct senders, account lifetime and time between receipts."
 
 ================================================================================
  END OF DOCUMENT

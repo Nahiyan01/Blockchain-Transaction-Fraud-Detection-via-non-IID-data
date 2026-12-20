@@ -1,39 +1,75 @@
-# Research Improvements & Progress Report: Blockchain Fraud Detection via Interpretable Federated Learning
+# Research Progress Report: Blockchain Fraud Detection via Interpretable Federated Learning
 
-##  Executive Summary for Your Professor
-We analyzed the theoretical failure modes of the initial paper baseline under extreme Non-IID Dirichlet skew ($\alpha = 0.01$), resolved the power-law variance distortion, and eliminated Batch Normalization Non-IID variance distortion. 
+*Corrected December 2026. Earlier versions quoted the wrong paper baseline and several claims that the saved results do not support; see "What was corrected".*
 
----
+## Summary
 
-## Side-by-Side Performance Comparison
+1. **The dataset has a leak.** 829 accounts have no ERC20 data, and all 829 are fraud (38% of all fraud). Filling the gaps with the column mean, as the paper does, gives those accounts a recognisable fingerprint and inflates every model's score.
+2. **SCAFFOLD beats FedAvg under moderate and extreme label skew, with conditions.** With those accounts removed and 38 features, fraud F1 rises from 86.1 to 91.0 at α = 0.01 (better on 5 of 5 seeds). The gain mostly disappears with the original 20 features, or when the gaps are filled with zeros.
+3. **FedProx gave no measurable benefit** over FedAvg (μ = 0.01 and 0.1 tested).
 
-| Metric / Regime | 1. Initial Baseline Run | 2. Our Modified & Optimized Pipeline | 3. Published Paper (Hasan et al., 2026) | Verified Improvement Delta |
+## Main results: fraud-class F1 (%)
+
+38 features, 20 clients, 100% participation, 500 rounds, mean ± SD over 5 seeds.
+
+| α | Missing ERC20 accounts | FedAvg | SCAFFOLD | SCAFFOLD wins |
 | :--- | :--- | :--- | :--- | :--- |
-| **Centralized Accuracy** | 83.85% | **94.41%** | -- | **+10.56% Accuracy** |
-| **Centralized F1-Score** | 70.39% | **88.22%** | -- | **+17.83% F1 gain** |
-| **Centralized ROC-AUC** | 0.9387 | **0.9889** | -- | **+0.0502 (Near Perfect)** |
-| **Federated Accuracy ($\alpha=0.01$)** | 81.21% | **87.96%** | 98.25% | **+6.75% Accuracy** |
-| **Federated F1-Score ($\alpha=0.01$)** | 46.06% | **62.91%** | 98.25% | **+16.85% F1 gain** |
-| **Federated ROC-AUC ($\alpha=0.01$)** | 0.7349 | **0.9779** | -- | **+0.2430 (Massive Surge!)** |
+| 0.01 | **removed** | 86.1 ± 1.3 | **91.0 ± 1.6** | 5 of 5 |
+| 0.01 | filled with zero | 73.7 ± 10.5 | 74.3 ± 8.7 | 3 of 5 |
+| 0.01 | filled with mean (leaky) | 93.2 ± 1.5 | 95.5 ± 0.3 | 5 of 5 |
+| 0.1 | **removed** | 87.7 ± 2.8 | **91.4 ± 1.4** | 5 of 5 |
+| 0.1 | filled with zero | 81.4 ± 8.6 | 82.4 ± 10.3 | 4 of 5 |
+| 0.1 | filled with mean (leaky) | 93.7 ± 1.4 | 94.8 ± 0.8 | 5 of 5 |
+| 1.0 | **removed** | 91.7 ± 1.0 | 91.8 ± 0.6 | 2 of 5 |
+| 1.0 | filled with zero | 88.3 ± 1.0 | 88.2 ± 0.8 | 2 of 5 |
+| 1.0 | filled with mean (leaky) | 94.2 ± 0.8 | 94.3 ± 0.7 | 3 of 5 |
 
----
+With the original 20 features, SCAFFOLD's advantage at α = 0.01 is +0.4 points with the accounts removed (3 of 5 seeds) and −2.5 with zero filling (0 of 5).
 
-## The 3 Core Scientific Breakthroughs
+## Comparison with the published paper (accuracy, %)
 
-### 1. Power-Law Variance De-skewing (`np.log1p`)
-- **Discovery:** Ethereum monetary features exhibited extreme skewness (>99.0 on transaction values).
-- **Impact:** Standard scaling alone compressed 99% of normal accounts into a cluster near 0. Applying `np.log1p` variance stabilization allowed the neural network to learn clean decision boundaries, jumping centralized accuracy from **83.85% to 94.41%** and F1 from **70.39% to 88.22%**.
+Only the mean-filled runs follow the paper's preprocessing, so only those are compared. Both sides probably benefit from the leak, and the paper's code and data split were not available.
 
-### 2. Eliminating Non-IID Batch Normalization Corruption
-- **Discovery:** Batch Normalization relies on local running mean and variance. Under extreme Dirichlet skew ($\alpha = 0.01$), client nodes hold disjoint label distributions; averaging their BN layers mathematically corrupted the global aggregated model.
-- **Impact:** Replacing BN with pure feedforward Dense layers + Dropout stabilized global parameter aggregation and propelled Federated ROC-AUC from **0.7349 to 0.9779**.
+| α | Paper, 2NN + SGD | SCAFFOLD, 38 features |
+| :--- | :--- | :--- |
+| 0.01 | 97.1 ± 0.6 | **98.0 ± 0.1** |
+| 0.1 | **97.9** | 97.7 ± 0.4 |
+| 1.0 | **98.4** | 97.5 ± 0.3 |
 
-### 3. Vanilla SGD Fixed-Step Regularization
-- **Discovery:** Client-side local momentum buffers pulled weights in conflicting directions during extreme Non-IID local epochs.
-- **Impact:** Reverting to vanilla fixed-step SGD eliminated weight divergence and provided smooth multi-round convergence.
+The paper's precision, recall and F1 appear to be class-weighted averages (its recall nearly always equals its accuracy). Do not compare them with fraud-class F1.
 
----
+## What the model relies on (SHAP)
 
-## Live Demonstration Resources
-1. **Interactive Defense Dashboard:** Double-click `dashboard/launch_dashboard.bat` (or open `dashboard/index.html`). Check the **🔥 Initial vs. Modified Breakthrough** tab.
-2. **Jupyter Notebook (`.ipynb`):** `paper coding/Interpretable_Federated_Learning_Blockchain_Fraud_Detection.ipynb`.
+Computed on the final SCAFFOLD models trained without the 829 accounts:
+
+1. **Unique Received From Addresses**: more distinct senders pushes towards fraud.
+2. **Time Diff between first and last (Mins)**: a longer account history pushes towards normal.
+3. **Avg min between received tnx**: longer gaps push towards normal.
+
+These three rank in the top 6 for every seed. Lower ranks move a lot between seeds (mean rank correlation 0.67), so do not over-interpret them. The paper's top indicator, `ERC20 uniq rec token name`, ranks 11th here.
+
+In the leaky models, `ERC20 total Ether sent contract` ranks 3rd although only 28 accounts have a nonzero value. Without the leak it ranks last of 38.
+
+## Earlier single-seed runs
+
+| Metric | Initial run | log1p + no BatchNorm |
+| :--- | :--- | :--- |
+| Centralized accuracy / fraud F1 | 83.85% / 70.39% | 94.41% / 88.22% |
+| Federated accuracy / fraud F1 (α = 0.01) | 81.21% / 46.06% | 87.96% / 62.91% |
+| Federated ROC-AUC (α = 0.01) | 0.7349 | 0.9779 |
+
+These use mean filling and one seed. In this setup fraud F1 varies by about ±22 points between seeds. log1p and BatchNorm removal were changed together, so their separate effects are unknown.
+
+## What was corrected
+
+- The paper's α = 0.01 accuracy is **97.11%** (full participation) or 96.24% (partial), not 98.25%.
+- "Client archetypes" (retail wallet, exchange, phishing cluster) were invented labels. The "mixed" exchange client was 100% fraud, and the SHAP values came from a centralized model. The finding is withdrawn.
+- FedPer's 66.67% local F1 is an artifact: clients hold a single class, so local F1 is either 0 or 1. Its global model flags every account as fraud.
+- "Attention + FedProx" has a ROC-AUC of 0.51, close to random. It was not stabilised in any useful sense.
+- The 24%–77% attention oscillation was seen in this project's runs, not reported by the paper.
+
+## Sources
+
+- `paper coding/results/missing_data_check/summary.md`: leak analysis
+- `paper coding/results/fl_benchmark/summary.md`: full FedAvg / FedProx / SCAFFOLD grid (mean-filled)
+- `paper coding/results/explainability_scaffold/`: SHAP figures and values
